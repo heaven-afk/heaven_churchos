@@ -39,6 +39,14 @@
     "sha256": "2fb6539357c1140fc2eb9493c803c4c401339fbb0bbc0ebce0a755f71bc64457",
     "license": "Public Domain"
   },
+  "BSB": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31086,
+    "url": "https://ebible.org/Scriptures/engbsb_vpl.zip",
+    "sha256": "5a7306db92b3152ca3bb8c1fd6d28177172845c08c67db205337ae731aaabaab",
+    "license": "Public domain"
+  },
   "OYCB": {
     "books": 66,
     "chapters": 1189,

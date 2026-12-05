@@ -66,6 +66,7 @@ export interface ScriptureSlide {
 export interface Scripture {
   id: string;
   ref: ScriptureRef;
+  attribution?: string;
   slides: ScriptureSlide[];
   createdAt: string;
 }

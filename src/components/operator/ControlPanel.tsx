@@ -7,6 +7,7 @@ import { SongLibraryPanel } from "./SongLibraryPanel";
 import { TextPanel } from "./TextPanel";
 import { MediaPanel } from "./MediaPanel";
 import { AppearancePanel } from "./AppearancePanel";
+import { WorshipCuePanel } from "./WorshipCuePanel";
 
 const TABS = [
   { id: "songs", label: "Songs", icon: "♪" },
@@ -23,6 +24,7 @@ export function ControlPanel() {
   const setTab = useUIStore((s) => s.setControlPanelTab);
   const selectedId = useServiceStore((s) => s.selectedItemId);
   if (!isOpen) return null;
+  const listeningMode = activeTab === "preacher" || activeTab === "worship";
   const panels = {
     songs: <SongLibraryPanel />,
     scripture: <ScripturePanel />,
@@ -30,15 +32,16 @@ export function ControlPanel() {
     media: <MediaPanel />,
     layout: <AppearancePanel />,
     background: <MediaPanel />,
+    preacher: <ScripturePanel key="preacher" preacher />,
+    worship: <WorshipCuePanel />,
   };
 
   return (
     <aside className="studio-resources" aria-label="Presentation controls">
       <div className="resource-panel-heading">
-        <span className="eyebrow">Your creative toolkit</span>
-        <span>Resources</span>
+        <span>{listeningMode ? "Live cues" : "Resources"}</span>
       </div>
-      <div
+      {!listeningMode && <div
         className="studio-resource-tabs"
         role="tablist"
         aria-label="Control panel tabs"
@@ -59,12 +62,12 @@ export function ControlPanel() {
             <span>{tab.label}</span>
           </button>
         ))}
-      </div>
+      </div>}
       <div
         className="resource-panel-scroll"
         id={`tabpanel-${activeTab}`}
         role="tabpanel"
-        aria-labelledby={`tab-${activeTab}`}
+        aria-labelledby={listeningMode ? `mode-${activeTab}` : `tab-${activeTab}`}
       >
         <div hidden={activeTab !== "text"}>
           <TextPanel key={selectedId ?? "new-text"} />

@@ -17,6 +17,7 @@ export function PreviewPanel() {
     liveSlideIndex,
     layoutOverride,
     backgroundOverride,
+    activeAlert,
   } = usePresentationStore(
     useShallow((s) => ({
       liveSlide: s.liveSlide,
@@ -28,6 +29,7 @@ export function PreviewPanel() {
       liveSlideIndex: s.liveSlideIndex,
       layoutOverride: s.layoutOverride,
       backgroundOverride: s.backgroundOverride,
+      activeAlert: s.activeAlert,
     }))
   );
   const setTab = useUIStore((s) => s.setControlPanelTab);
@@ -38,15 +40,6 @@ export function PreviewPanel() {
   };
   return (
     <div className="presentation-workspace">
-      <div className="workspace-heading">
-        <div>
-          <p className="eyebrow">Prepare · preview · present</p>
-          <h1>Presentation studio</h1>
-        </div>
-        <span className={`workspace-state ${status === "live" ? "is-live" : ""}`}>
-          {status === "live" ? "● Live output" : `Output ${status}`}
-        </span>
-      </div>
       <div className="monitor-grid">
         <section className="monitor-section" aria-label="Staged preview">
           <div className="monitor-heading">
@@ -60,7 +53,7 @@ export function PreviewPanel() {
                   useUIStore.getState().toggleControlPanel();
               }}
             >
-              Aa · Style preview
+              Style
             </button>
           </div>
           <div className="monitor-frame preview-frame">
@@ -74,22 +67,14 @@ export function PreviewPanel() {
               />
             ) : (
               <div className="preview-empty">
-                <span className="empty-symbol" aria-hidden="true">
-                  ＋
-                </span>
-                <h2>Start with your first slide</h2>
-                <p>Choose a song, Scripture, text or media from Resources.</p>
-                <button className="operator-button" onClick={openResources}>
-                  Find Scripture ↗
-                </button>
+                <h2>No slide prepared</h2>
+                <button className="operator-chip" onClick={openResources}>Find Scripture</button>
               </div>
             )}
           </div>
           <div className="monitor-caption">
             <span className="truncate">
-              {previewSlide?.subtext ||
-                previewSlide?.title ||
-                "Prepare content without changing the live output"}
+              {previewSlide?.subtext || previewSlide?.title || "—"}
             </span>
           </div>
           <button
@@ -99,7 +84,7 @@ export function PreviewPanel() {
             onClick={() => dispatch({ type: "SEND_LIVE" })}
             title="Send preview live (Enter)"
           >
-            Take live <kbd>Enter ↗</kbd>
+            Go live <kbd>Enter</kbd>
           </button>
           {status === "frozen" && (
             <p className="resource-description">
@@ -110,7 +95,7 @@ export function PreviewPanel() {
         <section className="monitor-section" aria-label="Live output monitor">
           <div className="monitor-heading">
             <span className="live-label">Program</span>
-            <span>Congregation output</span>
+            <span>{liveSlides.length ? `${liveSlideIndex + 1} / ${liveSlides.length}` : ""}</span>
           </div>
           <div className={`monitor-frame ${status === "live" ? "live-frame" : ""}`}>
             <PresentationCanvas
@@ -124,9 +109,6 @@ export function PreviewPanel() {
           <div className="monitor-caption">
             <span className="truncate">
               {liveSlide?.subtext || liveSlide?.title || "Output is standing by"}
-            </span>
-            <span className="shrink-0">
-              {liveSlides.length ? `${liveSlideIndex + 1} / ${liveSlides.length}` : "—"}
             </span>
           </div>
           <div className="navigation-controls">
@@ -151,15 +133,14 @@ export function PreviewPanel() {
           </div>
         </section>
       </div>
-      <section className="slide-tray" aria-label="Prepared slides">
+      {activeAlert && <p className="operator-notice" role="status">Stage alert · {activeAlert.message}</p>}
+      {slides.length > 0 && <section className="slide-tray" aria-label="Prepared slides">
         <div className="monitor-heading">
           <h2>
             Prepared slides <span className="count-label">{slides.length}</span>
           </h2>
-          <span>Click to preview · Enter to take live</span>
         </div>
-        {slides.length ? (
-          <div className="slide-grid">
+        <div className="slide-grid">
             {slides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -174,31 +155,8 @@ export function PreviewPanel() {
                 <span className="slide-reference">{slide.subtext || slide.layout}</span>
               </button>
             ))}
-          </div>
-        ) : (
-          <div className="workflow-hint">
-            <p>
-              <b>01</b> Add content to your service
-            </p>
-            <p>
-              <b>02</b> Check the preview
-            </p>
-            <p>
-              <b>03</b> Take it live when ready
-            </p>
-          </div>
-        )}
-      </section>
-      {nextSlide && (
-        <button
-          className="next-up"
-          onClick={() => dispatch({ type: "SET_PREVIEW", slide: nextSlide })}
-        >
-          <span className="eyebrow">Next on program</span>
-          <span className="truncate">{nextSlide.text || nextSlide.title}</span>
-          <span>Preview ↗</span>
-        </button>
-      )}
+        </div>
+      </section>}
     </div>
   );
 }

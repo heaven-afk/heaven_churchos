@@ -1,6 +1,6 @@
 # Bible library sources and permissions
 
-All seven translations include the 66-book Protestant canon (1,189 chapters each).
+All eight bundled translations include the 66-book Protestant canon (1,189 chapters each).
 Text is served from this installation, one book per request. There are no runtime
 Bible API calls, invented verses, or substitutions between translations.
 
@@ -12,6 +12,7 @@ Bible API calls, invented verses, or substitutions between translations.
 | BBE | https://api.getbible.net/v2/basicenglish.json | Public domain according to the supplied source metadata. |
 | YLT | https://api.getbible.net/v2/ylt.json | Public domain. Young's Literal Translation. |
 | WBS | https://api.getbible.net/v2/wb.json | Public domain. Webster's Bible (1833). |
+| BSB | https://ebible.org/Scriptures/engbsb_vpl.zip | Public domain. BSB Publishing, LLC. See sources/BSB-copyright.htm. |
 | OYCB | https://ebible.org/Scriptures/yor_vpl.zip | CC BY-SA 4.0. Full upstream notice: sources/OYCB-copyright.htm. |
 
 ## Yoruba attribution
@@ -38,8 +39,8 @@ counts, and verse counts. `sources/` retains English metadata and eBible notices
 Verse counts vary with source versification. Unavailable verse ranges produce an
 error rather than fabricated text.
 
-To rebuild, download and extract the two eBible VPL archives into
-`scratch/bible-sources/kjv` and `scratch/bible-sources/yor`. Run
+To rebuild, download and extract the three eBible VPL archives into
+`scratch/bible-sources/kjv`, `scratch/bible-sources/yor` and `scratch/bible-sources/engbsb`. Run
 `npm run bibles:prepare`; the script also downloads the five getBible sources if
 not present. Building/running the app uses the committed assets and does not need
 the preparation script or internet access. This app uses the canonical 66 books
@@ -47,7 +48,8 @@ from the larger KJV source archive.
 
 ## Versions awaiting licensing
 
-NIV, Amplified (AMP/AMPC), and The Message (MSG) are not bundled or selectable.
+NIV, Amplified (AMP/AMPC), and The Message (MSG) are not bundled. Operators can
+load licensed edition files from the Bible or Preacher’s Mode panel.
 Reading a version free on a website does not grant a software redistribution
 license for its complete text. Publisher permission and a licensed data source
 must be established before adding those versions.

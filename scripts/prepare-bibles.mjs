@@ -66,6 +66,7 @@ const aliases = {
   "3JO": "3JN",
 };
 for (const [id, dir, prefix, license] of [
+  ["BSB", "engbsb", "engbsb", "Public domain"],
   ["OYCB", "yor", "yor", "CC BY-SA 4.0"],
   ["KJV", "kjv", "eng-kjv", "Public domain (UK Crown rights may apply)"],
 ]) {

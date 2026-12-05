@@ -30,7 +30,7 @@ export function passageToPresentationSlides(
   return passage.verses.map((verse) => ({
     id: `scripture-${passage.translation}-${verse.book}-${verse.chapter}-${verse.verse}`,
     text: verse.text,
-    subtext: `${verse.verse}. ${passage.reference} (${passage.translation})`,
+    subtext: [`${verse.verse}. ${passage.reference} (${passage.translation})`, passage.attribution].filter(Boolean).join(" · "),
     layout,
     background,
   }));
@@ -58,6 +58,7 @@ export function createScriptureServiceItem(
     isRemoved: false,
     content: {
       id: contentId,
+      attribution: passage.attribution,
       ref: {
         book: passage.verses[0]?.book ?? "Unknown",
         chapter: passage.verses[0]?.chapter ?? 1,

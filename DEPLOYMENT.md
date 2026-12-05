@@ -7,7 +7,7 @@ tables or routes. The app name stays configured in `src/config/brand.ts`.
 
 ## Supported deployment
 
-The Next.js workstation, seven static Bible datasets, song/text/media controls,
+The Next.js workstation, eight static Bible datasets, song/text/media controls,
 and same-browser presentation windows can be hosted on Vercel. A basic deployment
 uses browser storage and does not require Supabase or other environment variables.
 This browser workspace is public software: it does not provide account security

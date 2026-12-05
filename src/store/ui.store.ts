@@ -25,7 +25,7 @@ interface UIState {
   /** Which modal (if any) is currently open */
   activeModal: ActiveModal;
   /** Currently active tab within the control panel */
-  controlPanelTab: "songs" | "scripture" | "text" | "media" | "layout" | "background";
+  controlPanelTab: "songs" | "scripture" | "text" | "media" | "layout" | "background" | "preacher" | "worship";
 
   // Actions
   toggleServicePanel: () => void;
@@ -51,5 +51,5 @@ export const useUIStore = create<UIState>((set) => ({
 
   closeModal: () => set({ activeModal: null }),
 
-  setControlPanelTab: (tab) => set({ controlPanelTab: tab }),
+  setControlPanelTab: (tab) => set({ controlPanelTab: tab, isControlPanelOpen: true }),
 }));

@@ -24,6 +24,8 @@ import {
   formatScriptureReference,
 } from "@/lib/bible/reference-parser";
 import { BIBLE_TRANSLATIONS } from "@/config/bibles";
+import { parseBibleEdition, type BibleEdition } from "@/lib/bible/bible-edition";
+import { findLocalQuotation } from "@/lib/bible/quotation";
 export const AVAILABLE_TRANSLATIONS = BIBLE_TRANSLATIONS;
 
 export const WEB_TRANSLATION: BibleTranslation = AVAILABLE_TRANSLATIONS.find(
@@ -31,12 +33,40 @@ export const WEB_TRANSLATION: BibleTranslation = AVAILABLE_TRANSLATIONS.find(
 )!;
 
 export class WebBibleProvider implements BibleProvider {
+  findQuotation = findLocalQuotation;
   private readonly defaultTranslation = "WEB";
   private chapterCache = new Map<string, BibleChapter>();
   private bookRequests = new Map<string, Promise<Record<string, BibleVerse[]>>>();
+  private editions = new Map<string, BibleEdition>();
+  private onlineAmp: BibleTranslation | undefined;
+
+  importEdition(input: unknown): BibleTranslation {
+    const edition = parseBibleEdition(input);
+    const { id } = edition.translation;
+    if (AVAILABLE_TRANSLATIONS.some((translation) => translation.id === id))
+      throw new Error("Use a different edition ID. This ID belongs to a bundled translation.");
+    this.editions.set(id, edition);
+    return edition.translation;
+  }
 
   async getTranslations(): Promise<BibleTranslation[]> {
-    return AVAILABLE_TRANSLATIONS;
+    if (typeof window !== "undefined" && !this.onlineAmp) {
+      try {
+        const response = await fetch("/api/bible-amp");
+        if (response.ok) {
+          const data: { enabled: boolean; attribution?: string } = await response.json();
+          if (data.enabled && data.attribution) this.onlineAmp = {
+            id: "AMP", name: "Amplified Bible (online)", abbreviation: "AMP", language: "en",
+            isPublicDomain: false, attribution: data.attribution,
+            sourceUrl: "https://www.lockman.org/",
+          };
+        }
+      } catch {
+        // Offline editions remain available when the licensed service is unreachable.
+      }
+    }
+    const editions = Array.from(this.editions.values(), (edition) => edition.translation);
+    return [...AVAILABLE_TRANSLATIONS, ...editions, ...(this.onlineAmp && !this.editions.has("AMP") ? [this.onlineAmp] : [])];
   }
 
   async getBooks(): Promise<BibleBook[]> {
@@ -71,7 +101,10 @@ export class WebBibleProvider implements BibleProvider {
     translation?: string
   ): Promise<BibleChapter> {
     const activeTranslation = (translation ?? this.defaultTranslation).toUpperCase();
-    if (!AVAILABLE_TRANSLATIONS.some((t) => t.id === activeTranslation)) {
+    const edition = this.editions.get(activeTranslation);
+    if (activeTranslation === "AMP" && this.onlineAmp && !edition)
+      throw new Error("Enter a verse or a range of up to 12 verses for online AMP.");
+    if (!edition && !AVAILABLE_TRANSLATIONS.some((t) => t.id === activeTranslation)) {
       throw new Error(
         "This translation is not installed. NIV, AMP and MSG require publisher permission."
       );
@@ -79,6 +112,11 @@ export class WebBibleProvider implements BibleProvider {
     const resolvedBook = await this.getBook(book);
     if (!Number.isInteger(chapter) || chapter < 1 || chapter > resolvedBook.chapters) {
       throw new Error("This chapter does not exist. Check the Scripture reference.");
+    }
+    if (edition) {
+      const verses = edition.books[resolvedBook.id]?.[String(chapter)];
+      if (!verses) throw new Error("This chapter is missing from the imported Bible edition.");
+      return { book: resolvedBook.id, chapter, verses };
     }
     const cacheKey = resolvedBook.id + "-" + chapter + "-" + activeTranslation;
     const cached = this.chapterCache.get(cacheKey);
@@ -131,6 +169,26 @@ export class WebBibleProvider implements BibleProvider {
   ): Promise<BiblePassage> {
     const activeTranslation = (translation ?? this.defaultTranslation).toUpperCase();
     const resolvedBook = await this.getBook(book);
+    if (activeTranslation === "AMP" && this.onlineAmp && !this.editions.has("AMP")) {
+      const end = verseEnd ?? verse;
+      if (!Number.isInteger(chapter) || chapter < 1 || chapter > resolvedBook.chapters ||
+          !Number.isInteger(verse) || !Number.isInteger(end) || verse < 1 || end > 200 || end < verse || end - verse >= 12)
+        throw new Error("Choose a valid AMP verse or a range of up to 12 verses.");
+      const verses: BibleVerse[] = [];
+      for (let start = verse; start <= end; start += 4) {
+        const batch = Array.from({ length: Math.min(4, end - start + 1) }, (_, i) => start + i);
+        verses.push(...await Promise.all(batch.map(async (number) => {
+          const response = await fetch(`/api/bible-amp?verse=${resolvedBook.id}.${chapter}.${number}`);
+          if (!response.ok) throw new Error(response.status === 404 ? "This AMP verse is unavailable." : "Online AMP is unavailable. Check the YouVersion connection.");
+          const data: { text: string } = await response.json();
+          return { book: resolvedBook.id, chapter, verse: number, text: data.text };
+        })));
+      }
+      return {
+        reference: formatScriptureReference({ bookName: resolvedBook.name, chapter, startVerse: verse, endVerse: end }),
+        translation: "AMP", attribution: this.onlineAmp.attribution, verses,
+      };
+    }
     const chapterData = await this.getChapter(
       resolvedBook.id,
       chapter,
@@ -225,4 +283,4 @@ export class WebBibleProvider implements BibleProvider {
 }
 
 /** Singleton instance of the WebBibleProvider */
-export const bibleProvider = new WebBibleProvider();
+export const bibleProvider: BibleProvider = new WebBibleProvider();

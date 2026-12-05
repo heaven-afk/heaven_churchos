@@ -2,6 +2,16 @@ import type { BibleTranslation } from "@/types/bible.types";
 
 export const BIBLE_TRANSLATIONS: BibleTranslation[] = [
   {
+    id: "BSB",
+    name: "Berean Standard Bible",
+    abbreviation: "BSB",
+    language: "en",
+    isPublicDomain: true,
+    license: "Public domain",
+    attribution: "Berean Standard Bible — BSB Publishing, LLC, via eBible.org.",
+    sourceUrl: "/bibles/sources/BSB-copyright.htm",
+  },
+  {
     id: "KJV",
     name: "King James Version",
     abbreviation: "KJV",

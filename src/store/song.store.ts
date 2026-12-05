@@ -20,6 +20,7 @@ export interface SongState {
   createSong: (song: Omit<Song, "id" | "createdAt" | "updatedAt">) => Song;
   updateSong: (id: string, patch: Partial<Song>) => void;
   deleteSong: (id: string) => void;
+  importSongs: (songs: Song[]) => number;
 }
 
 const DEFAULT_SONGS: Song[] = [
@@ -91,6 +92,16 @@ export const useSongStore = create<SongState>()(
       selectSong: (id) => set({ selectedSongId: id }),
 
       setSearchQuery: (query) => set({ searchQuery: query }),
+      importSongs: (songs) => {
+        let count = 0;
+        set((state) => {
+          const known = new Set(state.songs.map((song) => song.id));
+          const additions = songs.filter((song) => !known.has(song.id));
+          count = additions.length;
+          return { songs: [...state.songs, ...additions] };
+        });
+        return count;
+      },
 
       createSong: (songData) => {
         const now = new Date().toISOString();

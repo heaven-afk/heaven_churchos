@@ -297,7 +297,7 @@ function ServiceItemRow({
           (s, idx) => ({
             id: `scr-${item.id}-${idx}`,
             text: s.text,
-            subtext: `${s.ref.book} ${s.ref.chapter}:${s.ref.verse} (${s.ref.translation})`,
+            subtext: [`${s.ref.book} ${s.ref.chapter}:${s.ref.verse} (${s.ref.translation})`, scripture.attribution].filter(Boolean).join(" · "),
             layout: "full-screen",
             background: {
               id: "black",

@@ -32,6 +32,7 @@ export interface BibleChapter {
 export interface BiblePassage {
   reference: string;
   translation: string;
+  attribution?: string;
   verses: BibleVerse[];
 }
 

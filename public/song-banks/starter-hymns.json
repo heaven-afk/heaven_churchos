@@ -1,0 +1,80 @@
+{
+  "format": "song-bank",
+  "version": 1,
+  "songs": [
+    {
+      "id": "starter-holy-holy-holy",
+      "title": "Holy, Holy, Holy! Lord God Almighty",
+      "author": "Reginald Heber",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, holy, holy! Merciful and mighty,\nGod in three Persons, blessed Trinity!"
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Holy, holy, holy! All the saints adore Thee,\nCasting down their golden crowns around the glassy sea;\nCherubim and seraphim falling down before Thee,\nWhich wert, and art, and evermore shalt be."
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "Holy, holy, holy! Though the darkness hide Thee,\nThough the eye of sinful man Thy glory may not see;\nOnly Thou art holy; there is none beside Thee,\nPerfect in power, in love, and purity."
+        },
+        {
+          "id": "v4",
+          "type": "verse",
+          "label": "Verse 4",
+          "body": "Holy, holy, holy! Lord God Almighty!\nAll Thy works shall praise Thy name, in earth, and sky, and sea;\nHoly, holy, holy! Merciful and mighty,\nGod in three Persons, blessed Trinity!"
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    },
+    {
+      "id": "starter-all-hail",
+      "title": "All Hail the Power of Jesus’ Name",
+      "author": "Edward Perronet; John Rippon",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "All hail the power of Jesus’ name!\nLet angels prostrate fall;\nBring forth the royal diadem,\nAnd crown Him Lord of all."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Ye chosen seed of Israel’s race,\nYe ransomed from the fall,\nHail Him who saves you by His grace,\nAnd crown Him Lord of all."
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "Let every kindred, every tribe\nOn this terrestrial ball,\nTo Him all majesty ascribe,\nAnd crown Him Lord of all."
+        },
+        {
+          "id": "v4",
+          "type": "verse",
+          "label": "Verse 4",
+          "body": "O that with yonder sacred throng\nWe at His feet may fall!\nWe’ll join the everlasting song,\nAnd crown Him Lord of all."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import type {
 } from "@/types/bible.types";
 
 export interface BibleProvider {
+  findQuotation(text: string): Promise<string | null>;
   /**
    * Search for a Scripture reference by natural language or OSIS notation.
    * e.g. "John 3:16", "Genesis 1:1-3", "Ps 23"
@@ -56,4 +57,5 @@ export interface BibleProvider {
    * List available translations.
    */
   getTranslations(): Promise<BibleTranslation[]>;
+  importEdition(input: unknown): BibleTranslation;
 }

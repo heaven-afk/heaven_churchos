@@ -1,34 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, Outfit, Lora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { PRODUCT } from "@/config/brand";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/Geist.ttf",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono.ttf",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
   display: "swap",
 });
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/Inter.ttf",
+  weight: "100 900",
   variable: "--font-presentation-inter",
-  subsets: ["latin", "latin-ext"],
   display: "swap",
   preload: false,
 });
-const outfit = Outfit({
+const outfit = localFont({
+  src: "./fonts/Outfit.ttf",
+  weight: "100 900",
   variable: "--font-presentation-outfit",
-  subsets: ["latin", "latin-ext"],
   display: "swap",
   preload: false,
 });
-const lora = Lora({
+const lora = localFont({
+  src: "./fonts/Lora.ttf",
+  weight: "400 700",
   variable: "--font-presentation-lora",
-  subsets: ["latin", "latin-ext"],
   display: "swap",
   preload: false,
 });

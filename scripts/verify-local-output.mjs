@@ -54,7 +54,7 @@ const denied = await fetch(endpoint, {
   body: JSON.stringify({ readKey, state }),
 });
 assert.equal(denied.status, 403, "Output readers must not be allowed to publish");
-for (const version of ["KJV", "WEB", "ASV", "BBE", "YLT", "WBS", "OYCB"]) {
+for (const version of ["KJV", "WEB", "ASV", "BBE", "YLT", "WBS", "OYCB", "BSB"]) {
   const response = await fetch(new URL(`/bibles/${version}/JHN.json`, base));
   assert.equal(response.status, 200);
   const book = await response.json();
@@ -62,6 +62,7 @@ for (const version of ["KJV", "WEB", "ASV", "BBE", "YLT", "WBS", "OYCB"]) {
   assert(verse?.text.length > 20);
   if (version === "KJV") assert(verse.text.includes("only begotten Son"));
   if (version === "OYCB") assert(verse.text.includes("Ọlọ́run"));
+  if (version === "BSB") assert(verse.text.includes("one and only Son"));
 }
 for (const route of [
   "/",
@@ -72,6 +73,6 @@ for (const route of [
   assert.equal(response.status, 200, `Failed route: ${route}`);
 }
 console.log(
-  "PASS: independent HTTP output client; live/frozen/black/clear transport; read-only access; seven Bible assets; standalone routes."
+  "PASS: independent HTTP output client; live/frozen/black/clear transport; read-only access; eight Bible assets; standalone routes."
 );
 console.log("Native OBS recording and projector hardware acceptance are still required.");
