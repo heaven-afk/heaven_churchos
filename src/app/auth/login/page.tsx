@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth.store";
 import { PRODUCT } from "@/config/brand";
@@ -56,15 +57,10 @@ export default function LoginPage() {
       >
         {/* Header */}
         <div className="flex flex-col items-center gap-1 text-center">
-          <span
-            className="mb-1 rounded px-2.5 py-0.5 text-xs font-bold tracking-widest uppercase"
-            style={{
-              background: "var(--color-primary-subtle)",
-              color: "var(--color-primary)",
-            }}
-          >
+          <div className="mb-3 flex items-center gap-2 text-sm font-semibold">
+            <Image src={PRODUCT.icon} width={38} height={38} alt="" unoptimized />
             {PRODUCT.name}
-          </span>
+          </div>
           <h1
             className="text-xl font-bold tracking-tight"
             style={{ color: "var(--color-fg-default)" }}

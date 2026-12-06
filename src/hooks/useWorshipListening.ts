@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { SongTranscription } from "@/types/listening.types";
 
 const CLIP_MS = 4_000;
 const FORMATS = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
 
-export function useWorshipListening(onPhrase: (phrase: string) => void) {
+export function useWorshipListening(onCaption: (transcription: SongTranscription) => void) {
   const [status, setStatus] = useState("Microphone off");
   const [active, setActive] = useState(false);
   const session = useRef<AbortController | null>(null);
-  const callback = useRef(onPhrase);
-  useEffect(() => { callback.current = onPhrase; }, [onPhrase]);
+  const callback = useRef(onCaption);
+  useEffect(() => { callback.current = onCaption; }, [onCaption]);
   useEffect(() => () => session.current?.abort(), []);
 
   async function start() {
@@ -109,11 +110,11 @@ export function useWorshipListening(onPhrase: (phrase: string) => void) {
             else finish("The microphone clip could not be processed. Check your browser and try again.");
             return;
           }
-          const result: { transcript?: string } = await response.json();
+          const result: SongTranscription = await response.json();
           if (!signal.aborted) {
             failures = 0;
             setStatus("Listening · language detected automatically");
-            if (result.transcript?.trim()) callback.current(result.transcript.trim());
+            if (result.caption || result.transcript) callback.current(result);
           }
         } catch {
           recover();

@@ -1,4 +1,4 @@
-# Heaven Church OS — release review
+# ServiceFlow — release review
 
 Review date: 17 November 2026. Working brand is configured in `src/config/brand.ts`.
 

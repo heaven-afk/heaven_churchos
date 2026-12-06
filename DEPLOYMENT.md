@@ -1,4 +1,4 @@
-# Deploy Heaven Church OS to Vercel
+# Deploy ServiceFlow to Vercel
 
 Repository: https://github.com/heaven-afk/heaven_churchos
 

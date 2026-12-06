@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { PRODUCT } from "@/config/brand";
 import { useUIStore } from "@/store/ui.store";
 import { useAuthStore } from "@/store/auth.store";
@@ -23,7 +24,7 @@ export function TopBar() {
   return (
     <header className="operator-topbar operator-header">
       <div className="operator-wordmark">
-        <span className="brand-mark" aria-hidden="true">H</span>
+        <Image className="brand-mark" src={PRODUCT.icon} alt="" width={32} height={32} unoptimized />
         <span className="brand-name">{PRODUCT.name}</span>
       </div>
       <EmergencyControls />

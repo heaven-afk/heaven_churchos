@@ -60,7 +60,7 @@ export function OperatorShell({ children }: { children: React.ReactNode }) {
         <div className="studio-mode-switch">
           <button id="mode-studio" type="button" aria-pressed={mode === "studio"} onClick={() => setTab("songs")}>Studio</button>
           <button id="mode-preacher" type="button" aria-pressed={mode === "preacher"} onClick={() => setTab("preacher")}>Preacher’s Mode</button>
-          <button id="mode-worship" type="button" aria-pressed={mode === "worship"} onClick={() => setTab("worship")}>Worship Cue</button>
+          <button id="mode-worship" type="button" aria-pressed={mode === "worship"} onClick={() => setTab("worship")}>Song Cue</button>
         </div>
         <a className="operator-chip studio-popout" href="/presentation?target=congregation" target="program-monitor"
           onClick={async (event) => {

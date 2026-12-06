@@ -1,6 +1,6 @@
 # Veyrin Architecture
 
-Current working display name: Heaven Church OS (`src/config/brand.ts`). See
+Current working display name: ServiceFlow (`src/config/brand.ts`). See
 `PRODUCTION_REVIEW.md` for release qualification, OBS setup and known limits.
 
 ### Typography and text studio (18 November 2026)

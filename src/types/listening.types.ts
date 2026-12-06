@@ -24,3 +24,8 @@ export interface CatalogSong {
   lyrics: string;
   attribution: string;
 }
+
+export interface SongTranscription {
+  transcript: string;
+  caption: string;
+}

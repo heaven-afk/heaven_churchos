@@ -1,12 +1,12 @@
 # Live cues
 
-Use **Preacher’s Mode** for spoken references such as “First Corinthians thirteen verse four”. Start listening, choose a detected passage, and preview or take it live. Use **Worship Cue** to match successive recognized phrases against the saved song library. It queues the matching lyric slide within the arrangement. Both panels provide a manual input when the microphone is unavailable.
+Use **Preacher’s Mode** for spoken references such as “First Corinthians thirteen verse four”. Start listening, choose a detected passage, and preview or take it live. Use **Song Cue** to match successive recognized phrases against the saved song library. It queues the matching lyric slide within the arrangement. Both panels provide a manual input when the microphone is unavailable.
 
 Use a supported browser on localhost or HTTPS and allow microphone access. Browser speech recognition may send audio to the browser vendor. Input comes from the browser’s selected default microphone. For a rehearsal, set the mixer’s USB or line feed as the input when available. Speech recognition can mishear singing and typically struggles with instruments, overlapping voices and room noise. Leaving the listening panel stops microphone recognition.
 
-Worship Cue sends short microphone clips to Gemini for transcription in the
+Song Cue sends short microphone clips to Gemini for transcription in the
 original language, including when the singing switches languages. Listen with
-one button. Library matching accepts typed lyrics in other scripts and tolerates
+one button. Wordless vocal chants appear as [Chants] in the caption and are excluded from lyric matching. Recognizable words stay in their original language. Library matching accepts typed lyrics in other scripts and tolerates
 missing Yorùbá tone marks and underdots.
 
 Set the server-only `WORSHIP_TRANSCRIPTION_API_KEY` to a Gemini API key in
@@ -22,7 +22,7 @@ service is unavailable, enter a phrase manually to match your saved lyrics.
 
 ## Online lyrics catalog
 
-Without an adapter, Worship Cue matches saved songs and offers external lyrics and Spotify searches. For automatic online results, set WORSHIP_CATALOG_URL to an HTTPS endpoint for a catalog authorized to return complete lyrics for church presentation and livestream use. Optionally set WORSHIP_CATALOG_TOKEN as the server-only bearer credential. Deploy with operator authentication or keep the app loopback-only when enabling a paid catalog.
+Without an adapter, Song Cue matches saved songs and accepts pasted lyrics in the app. For automatic online results, set WORSHIP_CATALOG_URL to an HTTPS endpoint for a catalog authorized to return complete lyrics for church presentation and livestream use. Optionally set WORSHIP_CATALOG_TOKEN as the server-only bearer credential. Deploy with operator authentication or keep the app loopback-only when enabling a paid catalog.
 
 The endpoint receives GET requests with a URL-encoded q parameter containing the recognized words. Return a JSON array of objects with title, artist, lyrics (plain text, divided into lines) and attribution fields. Return an empty array for no results. An operator must opt into catalog search for each listening session; the adapter receives recognized words, and the operator decides when to publish the result. This integration does not fingerprint audio or identify a recording by melody.
 

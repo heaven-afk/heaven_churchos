@@ -24,13 +24,19 @@ describe("Automatic worship transcription", () => {
     vi.stubEnv("VERCEL", "0");
     vi.stubEnv("WORSHIP_TRANSCRIPTION_API_KEY", "fixture");
     const provider = vi.fn<typeof fetch>().mockResolvedValue(Response.json({
-      candidates: [{ content: { parts: [{ text: "We praise you Lord. oluwa ni oluso aguntan mi" }] } }],
+      candidates: [{ content: { parts: [{ text: JSON.stringify({ segments: [
+        { kind: "lyrics", text: "We praise you Lord." },
+        { kind: "chant", text: "" },
+        { kind: "lyrics", text: "oluwa ni oluso aguntan mi" },
+      ] }) }] } }],
     }));
     vi.stubGlobal("fetch", provider);
 
     const response = await POST(clip());
     expect(response.status).toBe(200);
-    const { transcript } = await response.json();
+    const { caption, transcript } = await response.json();
+    expect(caption).toBe("We praise you Lord.\n[Chants]\noluwa ni oluso aguntan mi");
+    expect(transcript).toBe("We praise you Lord. oluwa ni oluso aguntan mi");
     const slides: PresentationSlide[] = [{
       id: "yoruba",
       text: "Olúwa ni olùṣọ́ àgùntàn mi",
@@ -43,6 +49,19 @@ describe("Automatic worship transcription", () => {
     expect(body.contents[0].parts[1].inlineData.mimeType).toBe("audio/webm");
     expect(body.contents[0].parts[0].text).toContain("Preserve language switches");
     expect(body.generationConfig.language).toBeUndefined();
+  });
+
+  it("keeps wordless chants out of matching and leaves silence blank", async () => {
+    vi.stubEnv("VERCEL", "0");
+    vi.stubEnv("WORSHIP_TRANSCRIPTION_API_KEY", "fixture");
+    const reply = (segments: { kind: string; text: string }[]) => Response.json({
+      candidates: [{ content: { parts: [{ text: JSON.stringify({ segments }) }] } }],
+    });
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(reply([{ kind: "chant", text: "" }, { kind: "chant", text: "" }]))
+      .mockResolvedValueOnce(reply([])));
+    expect(await (await POST(clip())).json()).toEqual({ caption: "[Chants]", transcript: "" });
+    expect(await (await POST(clip())).json()).toEqual({ caption: "", transcript: "" });
   });
 
   it("rejects missing configuration and blocks cross-origin or oversized clips", async () => {

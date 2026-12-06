@@ -24,9 +24,11 @@ export function WorshipCuePanel() {
   const [manualLyrics, setManualLyrics] = useState("");
   const [manualTitle, setManualTitle] = useState("");
   const previous = useRef("");
-  const listener = useWorshipListening((heard) => {
-    setCaptions((prior) => [prior, heard].filter(Boolean).join("\n").slice(-12000));
-    previous.current = recentLyricPhrase(`${previous.current} ${heard}`, 14).slice(-240);
+  const listener = useWorshipListening(({ caption, transcript }) => {
+    if (caption) setCaptions((prior) => caption === "[Chants]" && prior.split("\n").at(-1) === caption
+      ? prior : [prior, caption].filter(Boolean).join("\n").slice(-12000));
+    if (!transcript) return;
+    previous.current = recentLyricPhrase(`${previous.current} ${transcript}`, 14).slice(-240);
     setPhrase(previous.current);
   });
   const library = useMemo(() => songs.map((song) => ({
@@ -108,7 +110,7 @@ export function WorshipCuePanel() {
   return (
     <div className="resource-panel">
       <div>
-        <h2 className="resource-title">Worship Cue</h2>
+        <h2 className="resource-title">Song Cue</h2>
         <p className="resource-description">Match sung words to your library and cue the closest lyric slide.</p>
       </div>
       <LiveCaption active={listener.active} status={listener.status} text={captions} onToggle={() => {

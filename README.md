@@ -1,4 +1,4 @@
-# Heaven Church OS
+# ServiceFlow
 
 Text editing: open **Text → Write** for content and **Type & colour** for heading,
 body and footer fonts, sizes, colours, weight, italic and line spacing. Preview
@@ -27,7 +27,7 @@ not installed. See [Bible licenses](public/bibles/LICENSES.md).
 
 > Modern church presentation and live production platform.
 
-Heaven Church OS is a keyboard-first presentation platform designed for church operators. It supports Scripture, lyrics, text, images, video, and announcements from a local workstation.
+ServiceFlow is a keyboard-first presentation platform designed for church operators. It supports Scripture, lyrics, text, images, video, and announcements from a local workstation.
 
 ---
 

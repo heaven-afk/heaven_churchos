@@ -6,10 +6,10 @@
 > during Phase 2 hardening. A narrow loopback-only OBS Browser Source bridge is
 > authorized for this pass. Full Phase 5 production integrations remain deferred.
 > **Live cues scope:** The owner requested an opt-in pilot of Preacher’s Mode and
-> Worship Cue. It recognizes spoken references and lyric phrases, then offers
+> Song Cue. It recognizes spoken references and lyric phrases, then offers
 > suggestions for the operator to review. This pilot includes no automatic
 > take-live, sermon analysis, or hardware integration.
-> The working display brand is Heaven Church OS, configured centrally. See
+> The working display brand is ServiceFlow, configured centrally. See
 > PRODUCTION_REVIEW.md for actual readiness, completed fixes and outstanding work.
 > **Project Name:** Veyrin *(working name — subject to change)*
 > **Product Category:** Church Presentation & Live Production Platform
