@@ -26,6 +26,7 @@ export interface BibleVerse {
 export interface BibleChapter {
   book: string;
   chapter: number;
+  attribution?: string;
   verses: BibleVerse[];
 }
 

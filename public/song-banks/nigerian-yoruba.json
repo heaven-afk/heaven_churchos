@@ -1,0 +1,244 @@
+{
+  "format": "song-bank",
+  "version": 1,
+  "songs": [
+    {
+      "id": "yoruba-aleluya-yin-oluwa",
+      "title": "Aleluya Y’in Oluwa",
+      "author": "Traditional Nigerian Yorùbá praise",
+      "sections": [
+        {
+          "id": "chorus",
+          "type": "chorus",
+          "label": "Chorus",
+          "body": "Aleluya Y’in Oluwa.\nAleluya Y’in Oluwa.\nO şeun, o şeun, o şeun, o şeun baba\nAleluya Y’in Oluwa."
+        }
+      ],
+      "arrangement": [
+        "chorus"
+      ]
+    },
+    {
+      "id": "yoruba-e-yo-ninu-oluwa",
+      "title": "E Yo Ninu Oluwa",
+      "author": "Mary E. Servoss; anonymous Yorùbá translation",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "E yo ninu Oluwa, E yo\nEyin t’okan re se dede\nEyin t’o ti yan Oluwa\nL’ibanuje ati aro lo."
+        },
+        {
+          "id": "chorus",
+          "type": "chorus",
+          "label": "Chorus",
+          "body": "E yo, e yo\nE yo nin’Oluwa e yo\nE yo, E yo\nE yo nin’Oluwa e yo."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "E yo, to r’oun l’Oluwa\nL’aye ati l’orun pelu\nOro re bor’ohun gbogbo\nO l’agbara l’ati gbala."
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "Gba t’a ba n ja ija rere\nTi ota fere bori yin\nOgun Olorun t’a ko ri\nPoju awon ota yin lo."
+        },
+        {
+          "id": "v4",
+          "type": "verse",
+          "label": "Verse 4",
+          "body": "B’okunkun ti le yi o ka\nPelu isudede gbogbo\nMase je k’Okan re damu\nSa gbekel’Oluwa d’opin."
+        },
+        {
+          "id": "v5",
+          "type": "verse",
+          "label": "Verse 5",
+          "body": "E yo ninu Oluwa, e yo\nE k’orin iyin re kikan\nFi duru ati ohun ko\nHalleluyah l’ohun goro."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "chorus",
+        "v2",
+        "chorus",
+        "v3",
+        "chorus",
+        "v4",
+        "chorus",
+        "v5",
+        "chorus"
+      ]
+    },
+    {
+      "id": "yoruba-ogo-ni-foluwa",
+      "title": "Ogo Ni F’Oluwa",
+      "author": "Fanny Crosby; anonymous Yorùbá translation",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "Ogo ni f’Oluwa, to se ohun nla;\nIfelo mu k’o fun wa ni Omo Re,\nEniti O f’emi Re lele fese wa,\nTo si silekun iye sile fun wa."
+        },
+        {
+          "id": "chorus",
+          "type": "chorus",
+          "label": "Chorus",
+          "body": "Yin Oluwa, yin Oluwa,\nF’Iyin fun Oluwa!\nYin Oluwa, yin Oluwa,\nE yo ni waju Re!\nK’a to baba wa lo, L’oruko Jesu,\nJek’a jo f’ogo fun Onise ’yanu."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Irapada kikun, ti eje Re ra,\nF’enikeni t’ogba ileri Re gbo;\nEnit’o buruju boba le gbagbo,\nLojukanna y’ori idari gba."
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "O s’ohun nla fun wa, o da wa l’ola.\nAyo wa di kikun ninu Omo Re;\nOgo ati ewa Irapada yi\nY’oya wa lenu ’gbat’a ba ri Jesu."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "chorus",
+        "v2",
+        "chorus",
+        "v3",
+        "chorus"
+      ]
+    },
+    {
+      "id": "yoruba-nipa-ife-olugbala",
+      "title": "Nipa Ife Olugbala",
+      "author": "Mary B. Peters; anonymous Yorùbá translation",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "Nipa ife Olugbala\nKi y’o si nkan;\nOjurere Re ki pada\nKi y’o si nkan.\nOwon l’eje t’o wo wa san\nPipe l’edidi or’-ofe\nAgbara l’owo t’o gba ni,\nKo le si nkan."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Bi a wa ninu iponju\nKi y’o si nkan:\nIgbala kikun ni ti wa,\nKi y’o si nkan;\nIgbekele Olorun dun,\nGbigbe ininu Kristi l’ere,\nEmi si nso wa di mimo,\nKo le si nkan"
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "Ojo ola yio dara\nKi y’o si nkan.\n’Gbagbo le korin n’ iponji,\nKi y’o si nkan.\nA gbekele ’fe Baba wa;\nJesu nfun wa l’ohun gbogbo\nNi yiye tabi ni kiku\nKo le si nkan."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    {
+      "id": "yoruba-oluwa-emi-a-ti-gbohun-re",
+      "title": "Oluwa, Emi a Ti Gbohun Re",
+      "author": "Fanny Crosby; Yorùbá translation",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "Oluwa, emi sa ti gbohun Re,\nO nso ife Re si mi;\nSugbon mo fe dide lapa igbagbo\nKin le tubo sun mo O."
+        },
+        {
+          "id": "chorus",
+          "type": "chorus",
+          "label": "Chorus",
+          "body": "Fa mi mora, mora Oluwa,\nSibi agbelebu t’Oku.\nFa mi mora, mora, Oluwa\nS’ ibi eje Re to niye."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Ya mi si mimo fun ise tire,\nNipa ore-ofe Re;\nJe ki nfi okan igbagbo woke,\nK’ife mi le se Tire."
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "A! ayo mimo ti wakati kan\nTi mo lo nib’ite Re,\n’Gba mo ngbadura, si Olorun mi,\nTi a soro bi ore!"
+        },
+        {
+          "id": "v4",
+          "type": "verse",
+          "label": "Verse 4",
+          "body": "Ijinle ife mbe ti nko le mo\nTiti ngo koja odo;\nAyo giga ti emi ko le so\nTiti ngo fi de ’sinmi."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "chorus",
+        "v2",
+        "chorus",
+        "v3",
+        "chorus",
+        "v4",
+        "chorus"
+      ]
+    },
+    {
+      "id": "yoruba-gba-aiye-mi-oluwa",
+      "title": "Gba Aiye Mi Oluwa",
+      "author": "Frances Ridley Havergal; Yorùbá translation",
+      "sections": [
+        {
+          "id": "v1",
+          "type": "verse",
+          "label": "Verse 1",
+          "body": "Gba aiye mi oluwa,\nMo ya si mimo fun O\nGba gbogbo akoko mi\nKi nwon kun fin iyin Re."
+        },
+        {
+          "id": "v2",
+          "type": "verse",
+          "label": "Verse 2",
+          "body": "Gba owo mi, k’o si je\nKi nma lo fun ife Re;\nGba ese mi, k’o si je\nMa jise fun O titi"
+        },
+        {
+          "id": "v3",
+          "type": "verse",
+          "label": "Verse 3",
+          "body": "Gba ohun mi, je ki nma\nKorin f’oba mi titi;\nGba ete mi, je ki wom\nMa jise fun o titi."
+        },
+        {
+          "id": "v4",
+          "type": "verse",
+          "label": "Verse 4",
+          "body": "Gba wure, fadaka mi\nOkan nki o da duro;\nGba ogbon mi, ko si lo\nGege bi o ba ti fe."
+        },
+        {
+          "id": "v5",
+          "type": "verse",
+          "label": "Verse 5",
+          "body": "Gba ’fe mi. fi se Tire;\nKio tun je temi mo;\nGb’ okan mi, Tire n’ ise\nMa gunwa nibe titi."
+        },
+        {
+          "id": "v6",
+          "type": "verse",
+          "label": "Verse 6",
+          "body": "Gba ’feran mi, Oluwa\nMo fi gbogbo re fun O\nGb’emi papa; lat’ one\nKi’m je Tire titi lai."
+        }
+      ],
+      "arrangement": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ]
+    }
+  ]
+}

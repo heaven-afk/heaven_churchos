@@ -80,13 +80,15 @@ export function ScripturePanel({ preacher = false }: { preacher?: boolean }) {
           if (!cancelled) setResult(null);
           return;
         }
-        const passage = parsed.isFullChapter
+        const chapter = parsed.isFullChapter
+          ? await bibleProvider.getChapter(parsed.bookId, parsed.chapter, translation)
+          : null;
+        const passage = chapter
           ? {
               reference: `${parsed.bookName} ${parsed.chapter}`,
               translation,
-              verses: (
-                await bibleProvider.getChapter(parsed.bookId, parsed.chapter, translation)
-              ).verses,
+              attribution: chapter.attribution,
+              verses: chapter.verses,
             }
           : await bibleProvider.getPassage(
               parsed.bookId,

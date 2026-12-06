@@ -9,6 +9,7 @@ import { songToPresentationSlides, createSongServiceItem } from "@/lib/lyrics/ly
 import type { Song } from "@/types/content.types";
 import { SongEditorModal } from "./SongEditorModal";
 import { exportSongBank, parseSongBank } from "@/lib/lyrics/song-bank";
+import { NIGERIAN_WORSHIP_SONGS } from "@/config/nigerian-worship";
 
 export function SongLibraryPanel() {
   const songs = useSongStore((state) => state.songs);
@@ -25,6 +26,8 @@ export function SongLibraryPanel() {
   const frozen = usePresentationStore((state) => state.status === "frozen");
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingSong, setEditingSong] = useState<Song | null>(null);
+  const [openLyricsImport, setOpenLyricsImport] = useState(false);
+  const [songPreset, setSongPreset] = useState<Pick<Song, "title" | "artist"> | null>(null);
   const [bankStatus, setBankStatus] = useState("");
 
   const search = query.trim().toLowerCase();
@@ -43,9 +46,23 @@ export function SongLibraryPanel() {
     if (live) dispatch({ type: "SEND_LIVE" });
   }
 
-  function openEditor(song: Song | null) {
+  function openEditor(song: Song | null, importLyrics = false, preset: Pick<Song, "title" | "artist"> | null = null) {
     setEditingSong(song);
+    setOpenLyricsImport(importLyrics);
+    setSongPreset(preset);
     setEditorOpen(true);
+  }
+
+  async function addStarterPack(path: string, label: string) {
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("Song pack unavailable");
+      const pack = parseSongBank(await response.json());
+      const added = importSongs(pack);
+      setBankStatus(added ? `Added ${added} ${label}.` : `The ${label} are already in your library.`);
+    } catch {
+      setBankStatus(`Could not load ${label}.`);
+    }
   }
 
   return (
@@ -54,6 +71,7 @@ export function SongLibraryPanel() {
         <h2 className="resource-title">Songs</h2>
         <button id="btn-new-song" className="operator-button" onClick={() => openEditor(null)}>New song</button>
       </div>
+      <button className="operator-chip self-start" onClick={() => openEditor(null, true)}>Import lyrics</button>
       <input id="song-search" className="operator-input" aria-label="Search songs" placeholder="Search title or lyrics" value={query} onChange={(event) => setQuery(event.target.value)} />
       <details className="operator-disclosure">
         <summary>Song bank</summary>
@@ -80,17 +98,23 @@ export function SongLibraryPanel() {
             link.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
           }}>Export song bank</button>
-          <button type="button" className="operator-button" onClick={async () => {
-            try {
-              const response = await fetch("/song-banks/starter-hymns.json");
-              if (!response.ok) throw new Error("Could not load starter hymns.");
-              const added = importSongs(parseSongBank(await response.json()));
-              setBankStatus(added ? `Added ${added} starter hymns.` : "Starter hymns are already in the library.");
-            } catch {
-              setBankStatus("Could not load starter hymns.");
-            }
-          }}>Add starter hymns</button>
+          <button type="button" className="operator-button"
+            onClick={() => void addStarterPack("/song-banks/starter-hymns.json", "starter hymns")}>Add starter hymns</button>
+          <button type="button" className="operator-button"
+            onClick={() => void addStarterPack("/song-banks/nigerian-yoruba.json", "Nigerian songs")}>Add Nigerian songs</button>
           <p className="resource-description" role="status">{bankStatus}</p>
+        </div>
+      </details>
+      <details className="operator-disclosure">
+        <summary>Popular Nigerian worship</summary>
+        <p className="resource-description">Choose a title, then import lyrics you have permission to use.</p>
+        <div className="song-picker" aria-label="Nigerian worship titles">
+          {NIGERIAN_WORSHIP_SONGS.map((song) => (
+            <button type="button" key={song.title} onClick={() => openEditor(null, true, song)}>
+              <strong>{song.title}</strong>
+              <span>{song.artist}</span>
+            </button>
+          ))}
         </div>
       </details>
       <div className="song-picker" aria-label="Songs">
@@ -130,6 +154,8 @@ export function SongLibraryPanel() {
       </>}
       {editorOpen && <SongEditorModal
         isOpen={editorOpen}
+        openLyricsImport={openLyricsImport}
+        preset={songPreset}
         song={editingSong}
         onClose={() => setEditorOpen(false)}
         onSave={(song) => {

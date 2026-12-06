@@ -3,10 +3,13 @@
 import { useState } from "react";
 import type { Song, LyricSection, LyricSectionType } from "@/types/content.types";
 import { splitSectionIntoSlides } from "@/lib/lyrics/lyric.service";
+import { parseLyricSheet } from "@/lib/lyrics/lyric-sheet";
 
 interface SongEditorModalProps {
   song?: Song | null;
   isOpen: boolean;
+  openLyricsImport?: boolean;
+  preset?: Pick<Song, "title" | "artist"> | null;
   onClose: () => void;
   onSave: (songData: Omit<Song, "id" | "createdAt" | "updatedAt">) => void;
 }
@@ -49,11 +52,13 @@ const INITIAL_DEFAULT_SECTIONS: LyricSection[] = [
 export function SongEditorModal({
   song,
   isOpen,
+  openLyricsImport = false,
+  preset,
   onClose,
   onSave,
 }: SongEditorModalProps) {
-  const [title, setTitle] = useState(song?.title ?? "");
-  const [artist, setArtist] = useState(song?.artist ?? "");
+  const [title, setTitle] = useState(song?.title ?? preset?.title ?? "");
+  const [artist, setArtist] = useState(song?.artist ?? preset?.artist ?? "");
   const [author, setAuthor] = useState(song?.author ?? "");
   const [ccliNumber, setCcliNumber] = useState(song?.ccliNumber ?? "");
   const [sections, setSections] = useState<LyricSection[]>(
@@ -64,8 +69,26 @@ export function SongEditorModal({
   const [arrangement, setArrangement] = useState<string[]>(
     song?.arrangement ?? sections.map((s) => s.id)
   );
+  const [showImport, setShowImport] = useState(openLyricsImport);
+  const [lyricSheet, setLyricSheet] = useState("");
+  const [importMessage, setImportMessage] = useState("");
+  const hasLyrics = sections.some((section) => section.body.trim());
 
   if (!isOpen) return null;
+
+  function importLyricSheet() {
+    try {
+      const imported = parseLyricSheet(lyricSheet, () => generateSectionId("import"));
+      setSections(hasLyrics ? [...sections, ...imported.sections] : imported.sections);
+      const previous = arrangement.length ? arrangement : sections.map((section) => section.id);
+      setArrangement(hasLyrics ? [...previous, ...imported.arrangement] : imported.arrangement);
+      setLyricSheet("");
+      setShowImport(false);
+      setImportMessage(`Imported ${imported.sections.length} sections. Review and edit them before saving.`);
+    } catch (error) {
+      setImportMessage(error instanceof Error ? error.message : "Could not read the lyric sheet.");
+    }
+  }
 
   const handleAddSection = (type: LyricSectionType) => {
     const existingCount = sections.filter((s) => s.type === type).length;
@@ -123,6 +146,11 @@ export function SongEditorModal({
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+    if (preset && !hasLyrics) {
+      setImportMessage("Add the song lyrics before saving.");
+      setShowImport(true);
+      return;
+    }
 
     // Normalize slides for all sections before saving
     const normalizedSections = sections.map((sec, idx) => ({
@@ -186,6 +214,38 @@ export function SongEditorModal({
         {/* Modal Body */}
         <form onSubmit={handleSave} className="flex flex-col flex-1 overflow-hidden">
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <section className="grid gap-2">
+              <button type="button" className="operator-chip justify-self-start" aria-expanded={showImport}
+                aria-controls="song-lyric-import" onClick={() => setShowImport(!showImport)}>
+                {showImport ? "Hide lyric import" : "Import full lyrics"}
+              </button>
+              {showImport && <div id="song-lyric-import" className="listening-card">
+                <label className="field-label" htmlFor="song-lyric-sheet">Full lyric sheet</label>
+                <textarea id="song-lyric-sheet" className="operator-input" rows={8} maxLength={120000}
+                  value={lyricSheet} onChange={(event) => setLyricSheet(event.target.value)}
+                  placeholder={"Verse 1\nPaste the first verse here\n\nChorus\nPaste the chorus here"} />
+                <p className="resource-description">Use headings such as Verse, Chorus, and Bridge, or separate verses with blank lines.</p>
+                <label className="field-label" htmlFor="song-lyric-file">Or select a text file</label>
+                <input id="song-lyric-file" className="operator-input" type="file" accept=".txt,text/plain"
+                  onChange={async (event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!file) return;
+                    try {
+                      if (file.size > 480000) throw new Error("Choose a lyric sheet under 480 KB.");
+                      const text = await file.text();
+                      if (text.length > 120000) throw new Error("The lyric sheet is too long.");
+                      setLyricSheet(text);
+                      setImportMessage("");
+                    } catch (error) {
+                      setImportMessage(error instanceof Error ? error.message : "Could not read the lyric sheet.");
+                    }
+                  }} />
+                <button type="button" className="operator-button primary justify-self-start" disabled={!lyricSheet.trim()}
+                  onClick={importLyricSheet}>{hasLyrics ? "Add sections" : "Create editable sections"}</button>
+              </div>}
+              {importMessage && <p className="resource-description" role="status">{importMessage}</p>}
+            </section>
             {/* Metadata Fields */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="md:col-span-2">

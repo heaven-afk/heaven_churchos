@@ -50,15 +50,20 @@ Open **Load another Bible edition** in Bible or Preacher’s Mode and select a l
 
 Books use the IDs in src/data/bible/books.json. Chapters and ordered verses may be partial. The app reports missing references and keeps imported editions in memory until the tab reloads. Adding an imported passage to a service saves its selected verse text and attribution with that service. Use a source whose terms cover the intended storage, projection and any OBS broadcast. AMP, MSG and NIV require publisher-authorized source text; no text from those editions ships with the app. BSB, KJV, WEB, ASV, BBE, YLT, WBS and Yorùbá OYCB ship locally.
 
-## AMP on YouVersion
+## Licensed editions on YouVersion
 
-Register a project at https://platform.youversion.com and verify it has access
-to AMP (2015, version 1588). Confirm that the license covers church projection,
+Register a project at https://platform.youversion.com and verify its access to the
+editions you plan to use. AMP (2015, version 1588) uses Lockman’s agreement. NIV
+(2011, version 111) and NIV Anglicized (version 113) use Biblica’s agreement.
+Confirm that the license covers church projection,
 streaming, and the app’s saved passage workflow. Set the app key as
-YOUVERSION_APP_KEY in server environment variables and restart or redeploy. AMP
-appears in the Bible and Preacher’s Mode selectors after the provider confirms
-access and supplies attribution. Online AMP displays individual verses and
-ranges of up to 12 verses. The local editions still support full chapters.
+YOUVERSION_APP_KEY in server environment variables and restart or redeploy.
+Licensed editions appear in the Bible and Preacher’s Mode selectors after the
+provider confirms access and supplies attribution. The hosted version also
+requires Supabase operator sign-in. Online editions support whole chapters and
+ranges within a chapter. ServiceFlow retrieves the selected passage from
+YouVersion rather than downloading the entire edition. Set
+`YOUVERSION_ALLOW_NIV=1` only with Biblica permission covering an AI-enabled app.
 
 ## Song banks
 
